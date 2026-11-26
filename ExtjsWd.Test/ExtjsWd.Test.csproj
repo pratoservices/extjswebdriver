@@ -68,6 +68,7 @@
     <Compile Include="ExtSandBox\ExtjsViewBoilerPlate.cs" />
     <Compile Include="ExtSandBox\ExtjsViewBuilder.cs" />
     <Compile Include="JSCommandsTests.cs" />
+    <Compile Include="SystemErrorGuardTests.cs" />
     <Compile Include="TestFixture.cs" />
     <Compile Include="TextFieldTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

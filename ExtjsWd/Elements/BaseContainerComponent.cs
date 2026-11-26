@@ -124,7 +124,7 @@ namespace ExtjsWd.Elements
 
         public bool ThrowExceptionIfSystemErrorOccured()
         {
-            var errors = string.Join(",", NotificationErrorsAsText());
+            var errors = string.Join(",", NotificationErrorTextsWithoutImplicitWait());
             if (errors.Contains(SystemErrorDetectionText))
             {
                 throw new ArgumentException("Found unexpected system error message!");
@@ -212,6 +212,17 @@ namespace ExtjsWd.Elements
                 System.Threading.Thread.Sleep(1000);
             }
             return javascriptErrors;
+        }
+
+        // WHY? Deze controle draait bij elke poll van WaitUntil. FindElements wacht de volledige implicit wait uit zolang er
+        // geen foutmelding op het scherm staat; een script geeft de elementen meteen terug.
+        private IEnumerable<string> NotificationErrorTextsWithoutImplicitWait()
+        {
+            var elements = EvalJS("return Array.prototype.slice.call(document.querySelectorAll('.x-msg-error'));") as IEnumerable;
+
+            return elements == null
+                ? new List<string>()
+                : elements.OfType<IWebElement>().Select(element => element.Text).ToList();
         }
     }
 }
