@@ -64,6 +64,7 @@
   <ItemGroup>
     <Compile Include="CheckBoxTests.cs" />
     <Compile Include="DomElement.cs" />
+    <Compile Include="ErrorTipTests.cs" />
     <Compile Include="ExtSandBox\ComponentBuilder.cs" />
     <Compile Include="ExtSandBox\ExtjsViewBoilerPlate.cs" />
     <Compile Include="ExtSandBox\ExtjsViewBuilder.cs" />

@@ -26,11 +26,19 @@ namespace ExtjsWd.Elements
             return callee;
         }
 
+        // WHY? De fouttip verschijnt pas wanneer het antwoord van de server verwerkt is. Eén keer lezen slaagde alleen
+        // zolang de wachtstappen ervoor traag genoeg waren.
         public static T ShouldHaveErrorTip<T>(this T callee, string containingText) where T : BaseContainerComponent
         {
-            var errors = callee.NotificationErrorsAsText();
-            var filtered = errors.Where(error => error.Contains(containingText));
-            Assert.IsTrue(filtered.Any(), "Expected error tip with text containing '" + containingText + "' to be present! - displayed instead: [" + string.Join(",", errors) + "]");
+            try
+            {
+                callee.WaitUntil(x => HasErrorTipContaining(callee, containingText));
+            }
+            catch (WebDriverTimeoutException)
+            {
+                var errors = callee.NotificationErrorsAsText();
+                Assert.Fail("Expected error tip with text containing '" + containingText + "' to be present! - displayed instead: [" + string.Join(",", errors) + "]");
+            }
             return callee;
         }
 
@@ -110,6 +118,18 @@ namespace ExtjsWd.Elements
         {
             callee.Wait(timeoutSeconds).UntilNotDisplayed(By.CssSelector(".x-mask-msg"));
             return callee;
+        }
+
+        private static bool HasErrorTipContaining(BaseContainerComponent callee, string text)
+        {
+            try
+            {
+                return callee.NotificationErrorsAsText().Any(error => error.Contains(text));
+            }
+            catch (StaleElementReferenceException)
+            {
+                return false;
+            }
         }
 
         private static bool FindTextInAllInfos(BaseContainerComponent callee, string text)
